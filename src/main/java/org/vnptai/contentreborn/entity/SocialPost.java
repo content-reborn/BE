@@ -28,6 +28,9 @@ public class SocialPost {
     @Column(name = "project_id", columnDefinition = "TEXT")
     private String projectId;
 
+    @Column(name = "category", columnDefinition = "TEXT")
+    private String category;
+
     @Column(name = "doc_id", unique = true, columnDefinition = "TEXT")
     private String docId;
 

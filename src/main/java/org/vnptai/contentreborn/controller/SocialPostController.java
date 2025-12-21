@@ -120,8 +120,10 @@ public class SocialPostController {
     public ResponseEntity<ImportResponse> importData(
             @Parameter(description = "Project ID để gán cho tất cả bài viết import")
             @RequestParam String projectId,
+            @Parameter(description = "Category để gán cho tất cả bài viết import")
+            @RequestParam(required = false) String category,
             @RequestBody ImportRequest request) {
-        ImportResponse response = service.importData(projectId, request);
+        ImportResponse response = service.importData(projectId, category, request);
         return ResponseEntity.ok(response);
     }
 

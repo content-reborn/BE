@@ -63,4 +63,5 @@ public interface SocialPostRepository extends JpaRepository<SocialPost, Long> {
     // Statistics
     long countByDataSource(String dataSource);
     long countBySenti(String senti);
+
 }

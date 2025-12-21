@@ -17,6 +17,7 @@ public class SocialPostResponse {
 
     private Long id;
     private String projectId;
+    private String category;
     private String docId;
     
     // Source
