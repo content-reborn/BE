@@ -81,7 +81,7 @@ public class SocialPostService {
     // ==================== API 2: IMPORT DỮ LIỆU TỪ FILE ====================
 
     @Transactional
-    public ImportResponse importData(ImportRequest request) {
+    public ImportResponse importData(String projectId, ImportRequest request) {
         if (request == null || request.getData() == null || request.getData().isEmpty()) {
             return ImportResponse.builder()
                     .success(false)
@@ -123,7 +123,7 @@ public class SocialPostService {
                 continue;
             }
 
-            SocialPost post = mapToEntity(source);
+            SocialPost post = mapToEntity(projectId, source);
             postsToSave.add(post);
         }
 
@@ -171,10 +171,11 @@ public class SocialPostService {
 
     // ==================== PRIVATE HELPER METHODS ====================
 
-    private SocialPost mapToEntity(ImportRequest.SourceData source) {
+    private SocialPost mapToEntity(String projectId, ImportRequest.SourceData source) {
         List<String> provinces = source.getProvinces() != null ? source.getProvinces() : source.getProvincesV1();
         
         return SocialPost.builder()
+                .projectId(projectId)
                 .docId(source.getDocId())
                 .sourceId(source.getSourceId())
                 .sourceName(source.getSourceName())
@@ -278,6 +279,7 @@ public class SocialPostService {
     private SocialPostResponse toResponse(SocialPost entity) {
         return SocialPostResponse.builder()
                 .id(entity.getId())
+                .projectId(entity.getProjectId())
                 .docId(entity.getDocId())
                 .sourceId(entity.getSourceId())
                 .sourceName(entity.getSourceName())
@@ -315,4 +317,5 @@ public class SocialPostService {
                 .build();
     }
 }
+
 

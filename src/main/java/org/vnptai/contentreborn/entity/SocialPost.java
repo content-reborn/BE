@@ -25,28 +25,32 @@ public class SocialPost {
     private Long id;
 
     // ==== ID & SOURCE ====
-    @Column(name = "doc_id", unique = true)
+    @Column(name = "project_id", columnDefinition = "TEXT")
+    private String projectId;
+
+    @Column(name = "doc_id", unique = true, columnDefinition = "TEXT")
     private String docId;
 
-    @Column(name = "source_id")
+    @Column(name = "source_id", columnDefinition = "TEXT")
     private String sourceId;
 
-    @Column(name = "source_name")
+    @Column(name = "source_name", columnDefinition = "TEXT")
     private String sourceName;
 
+    @Column(columnDefinition = "TEXT")
     private String domain;
 
-    @Column(name = "data_source")
-    private String dataSource; // media / np / news
+    @Column(name = "data_source", columnDefinition = "TEXT")
+    private String dataSource;
 
-    @Column(name = "doc_type")
-    private String docType; // user_post / news / comment
+    @Column(name = "doc_type", columnDefinition = "TEXT")
+    private String docType;
 
     // ==== USER / AUTHOR ====
-    @Column(name = "user_id")
+    @Column(name = "user_id", columnDefinition = "TEXT")
     private String userId;
 
-    @Column(name = "user_name")
+    @Column(name = "user_name", columnDefinition = "TEXT")
     private String userName;
 
     // ==== CONTENT ====
@@ -66,33 +70,35 @@ public class SocialPost {
     private String postLink;
 
     // ==== MEDIA ====
-    private String type; // status / photo / video
+    @Column(columnDefinition = "TEXT")
+    private String type;
 
     @Column(columnDefinition = "TEXT")
-    private String pictures; // JSON array as string
+    private String pictures;
 
     @Column(name = "logo_link", columnDefinition = "TEXT")
-    private String logoLink; // JSON array as string
+    private String logoLink;
 
     // ==== LOCATION ====
     @Column(columnDefinition = "TEXT")
-    private String provinces; // JSON array as string
+    private String provinces;
 
     // ==== TAGS ====
     @Column(columnDefinition = "TEXT")
-    private String categories; // JSON array as string
+    private String categories;
 
     @Column(columnDefinition = "TEXT")
-    private String keywords; // JSON array as string
+    private String keywords;
 
     @Column(columnDefinition = "TEXT")
-    private String hashtags; // JSON array as string
+    private String hashtags;
 
     // ==== SENTIMENT ====
-    private String senti; // positive / neutral / negative
+    @Column(columnDefinition = "TEXT")
+    private String senti;
 
     @Column(name = "senti_ratio", columnDefinition = "TEXT")
-    private String sentiRatio; // JSON object as string
+    private String sentiRatio;
 
     // ==== METRICS ====
     @Column(name = "num_likes")
@@ -111,7 +117,7 @@ public class SocialPost {
     private Integer numInteractions;
 
     @Column(columnDefinition = "TEXT")
-    private String reactions; // JSON object as string
+    private String reactions;
 
     // ==== FLAGS ====
     @Column(name = "is_kol")

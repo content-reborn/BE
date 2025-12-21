@@ -16,6 +16,7 @@ import java.util.Map;
 public class SocialPostResponse {
 
     private Long id;
+    private String projectId;
     private String docId;
     
     // Source
@@ -69,4 +70,5 @@ public class SocialPostResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }
+
 

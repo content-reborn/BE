@@ -117,8 +117,11 @@ public class SocialPostController {
                     content = @Content(schema = @Schema(implementation = ImportResponse.class)))
     })
     @PostMapping("/import")
-    public ResponseEntity<ImportResponse> importData(@RequestBody ImportRequest request) {
-        ImportResponse response = service.importData(request);
+    public ResponseEntity<ImportResponse> importData(
+            @Parameter(description = "Project ID để gán cho tất cả bài viết import")
+            @RequestParam String projectId,
+            @RequestBody ImportRequest request) {
+        ImportResponse response = service.importData(projectId, request);
         return ResponseEntity.ok(response);
     }
 
